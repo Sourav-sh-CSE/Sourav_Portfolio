@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourav Saha | Data Analyst</title>
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #111827;
+      --card: #1a2235;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --text: #e2e8f0;
+      --muted: #8892a4;
+      --border: #1e2d45;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: radial-gradient(ellipse at 50% 40%, rgba(0, 212, 255, .08) 0%, transparent 70%),
+        radial-gradient(ellipse at 80% 80%, rgba(124, 58, 237, .07) 0%, transparent 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      opacity: .04;
+      background-image: linear-gradient(var(--accent) 1px, transparent 1px),
+        linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, .1);
+      border: 1px solid rgba(0, 212, 255, .3);
+      color: var(--accent);
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff 40%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: .8rem;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: .7rem 1.8rem;
+      border-radius: 8px;
+      font-size: .95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0e1a;
+    }
+
+    .btn-primary:hover {
+      background: #00b8d9;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 212, 255, .1);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+
+    .section-line {
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1rem;
+    }
+
+    .lang-tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: .3rem .8rem;
+      border-radius: 6px;
+      font-size: .8rem;
+      color: var(--text);
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 1rem;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .contact-item span:first-child {
+      font-size: 1.2rem;
+    }
+
+    /* EXPERIENCE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -2.45rem;
+      top: .3rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .tl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: .2s;
+    }
+
+    .tl-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .tl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: .3rem;
+    }
+
+    .tl-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tl-date {
+      font-size: .8rem;
+      color: var(--accent);
+      background: rgba(0, 212, 255, .1);
+      padding: .2rem .7rem;
+      border-radius: 999px;
+    }
+
+    .tl-company {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: .8rem;
+    }
+
+    .tl-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tl-list li {
+      color: var(--muted);
+      font-size: .88rem;
+      padding: .25rem 0 .25rem 1.2rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .tl-list li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-cat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .skill-cat-title {
+      font-size: .85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .skill-tag {
+      background: rgba(0, 212, 255, .08);
+      border: 1px solid rgba(0, 212, 255, .2);
+      color: var(--text);
+      padding: .3rem .75rem;
+      border-radius: 6px;
+      font-size: .82rem;
+      transition: .2s;
+    }
+
+    .skill-tag:hover {
+      background: rgba(0, 212, 255, .18);
+      border-color: var(--accent);
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: .2s;
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+
+    .proj-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(124, 58, 237, .15);
+    }
+
+    .proj-icon {
+      font-size: 2rem;
+    }
+
+    .proj-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .proj-desc {
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .proj-tag {
+      background: rgba(124, 58, 237, .15);
+      border: 1px solid rgba(124, 58, 237, .3);
+      color: #a78bfa;
+      padding: .2rem .6rem;
+      border-radius: 4px;
+      font-size: .75rem;
+    }
+
+    .proj-link {
+      color: var(--accent);
+      font-size: .85rem;
+      text-decoration: none;
+    }
+
+    .proj-link:hover {
+      text-decoration: underline;
+    }
+
+    /* EDUCATION */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      transition: .2s;
+    }
+
+    .edu-card:hover {
+      border-color: var(--accent);
+    }
+
+    .edu-degree {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+
+    .edu-uni {
+      color: var(--accent);
+      font-size: .9rem;
+      margin-bottom: .3rem;
+    }
+
+    .edu-date {
+      color: var(--muted);
+      font-size: .8rem;
+      margin-bottom: .5rem;
+    }
+
+    .edu-detail {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* CONTACT SECTION */
+    #contact-section {
+      text-align: center;
+    }
+
+    .contact-section-inner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      max-width: 600px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--card), rgba(124, 58, 237, .1));
+    }
+
+    .contact-section-inner h3 {
+      font-size: 1.6rem;
+      margin-bottom: .5rem;
+    }
+
+    .contact-section-inner p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ANIMATIONS */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media(max-width:700px) {
+      nav {
+        padding: 1rem 1.2rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Sourav Saha</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact-section">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="grid-bg"></div>
+    <div class="hero-content">
+      <div class="badge">Available for opportunities</div>
+      <h1>Sourav Saha</h1>
+      <p class="hero-sub">Data Analyst · Turning complex datasets into actionable business insights</p>
+      <div class="hero-btns">
+        <a href="mailto:sourav.sh.cse@gmail.com" class="btn btn-primary">Get In Touch</a>
+        <a href="#experience" class="btn btn-outline">View My Work</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Top-10 Companies</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2K+</div>
+          <div class="stat-label">Officers Tracked</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4%</div>
+          <div class="stat-label">Sales Growth Driven</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="fade-in">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a highly accomplished data professional with 5 years of experience at two of the top 10 companies in
+            Bangladesh. Currently pursuing an MSc in International Business with Data Analytics at Ulster University,
+            London.</p>
+          <p>I specialise in converting complex datasets into actionable insights that drive business growth and
+            optimise processes. From building interactive Power BI dashboards to leading ETL workflows for 2,000+ sales
+            officers, I bring both technical depth and business acumen.</p>
+          <p>I hold certifications in Machine Learning & AI, Big Data Analytics, and a BSc in Computer Science &
+            Engineering with a First Class distinction.</p>
+          <div class="about-langs">
+            <span class="lang-tag">🇬🇧 English — Fluent</span>
+            <span class="lang-tag">🇧🇩 Bengali — Native</span>
+            <span class="lang-tag">🇮🇳 Hindi — Conversational</span>
+            <span class="lang-tag">Urdu — Conversational</span>
+          </div>
+        </div>
+        <div>
+          <div class="contact-card">
+            <div class="contact-item"><span>📍</span><span>London, United Kingdom</span></div>
+            <div class="contact-item"><span>✉️</span><span>sourav.sh.cse@gmail.com</span></div>
+            <div class="contact-item"><span>📞</span><span>(+44) 7448219047</span></div>
+            <div class="contact-item"><span>🎓</span><span>Ulster University, London</span></div>
+            <div class="contact-item"><span>💼</span><span>Open to full-time & contract roles</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="fade-in">
+      <p class="section-label">Career Journey</p>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="section-line"></div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div class="tl-role">Lead MIS Specialist & Sales Coordinator</div>
+              <div class="tl-date">Oct 2023 – May 2025</div>
+            </div>
+            <div class="tl-company">🏢 Rancon Group of Industries (Motul & Rangs ITT) — Dhaka</div>
+            <ul class="tl-list">
+              <li>Tracked sales orders and warehouse stock across two locations, ensuring timely deliveries and accurate
+                inventory alignment.</li>
+              <li>Prepared daily to yearly reports on revenue, stock, profit/loss, and regional performance using SQL,
+                Excel, and Power BI interactive dashboards.</li>
+              <li>Managed billing and staff allowances; created custom reports and dealer communications to support
+                business operations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div class="tl-role">MIS Sales Coordinator</div>
+              <div class="tl-date">Oct 2020 – Sep 2023</div>
+            </div>
+            <div class="tl-company">🏢 Haque Group of Industries Limited — Dhaka</div>
+            <ul class="tl-list">
+              <li>Scraped, cleaned, and analysed daily sales and attendance data for ~2,000 sales officers using Excel,
+                Power BI, and SQL, leading to a 4% sales growth.</li>
+              <li>Developed dashboards, performed ETL tasks, and supported a large Android-based secondary sales project
+                with UX design in Figma.</li>
+              <li>Built and managed two CMS websites (WordPress, WIX) for internal reporting and brand presence.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div class="tl-role">Trainee / Executive</div>
+              <div class="tl-date">Dec 2018 – Sep 2019</div>
+            </div>
+            <div class="tl-company">🏢 Naztech Inc. | Comilla Online Ltd. | ESoft Arena Ltd. — Dhaka</div>
+            <ul class="tl-list">
+              <li>Managed the official website of Comilla Online Ltd. and supported 3,000+ clients with network
+                diagnostics.</li>
+              <li>Trained in OOP and machine learning (ICT Division) at Naztech Ltd., applying skills to improve
+                software QA.</li>
+              <li>Performed testing and QA on Android apps and ERP websites at ESoft Arena, ensuring performance and
+                reliability.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="fade-in">
+      <p class="section-label">Toolkit</p>
+      <h2 class="section-title">Skills & Technologies</h2>
+      <div class="section-line"></div>
+      <div class="skills-grid">
+        <div class="skill-cat">
+          <div class="skill-cat-title">📊 Data & Analytics</div>
+          <div class="skill-tags">
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Statistical Analysis</span>
+            <span class="skill-tag">Data Modelling</span>
+            <span class="skill-tag">Data Cleaning</span>
+            <span class="skill-tag">ETL</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">📈 Visualisation & Reporting</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">Excel</span>
+            <span class="skill-tag">Pivot Tables</span>
+            <span class="skill-tag">Power Query</span>
+            <span class="skill-tag">Data Visualisation</span>
+            <span class="skill-tag">Data Reporting</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">🤖 Machine Learning & Dev</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Scikit-learn</span>
+            <span class="skill-tag">Jupyter Notebook</span>
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">HTML / CSS / JS</span>
+            <span class="skill-tag">Figma</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">💡 Soft Skills</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Analytical Thinking</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Teamwork</span>
+            <span class="skill-tag">Stakeholder Reporting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="fade-in">
+      <p class="section-label">What I've Built</p>
+      <h2 class="section-title">Projects & Achievements</h2>
+      <div class="section-line"></div>
+      <div class="projects-grid">
+
+        <div class="proj-card">
+          <div class="proj-icon">🌐</div>
+          <div class="proj-title">Haque Group Corporate Website</div>
+          <div class="proj-desc">Developed and published a fully functional corporate website for Haque Group of
+            Industries using WordPress, now live in production.</div>
+          <div class="proj-tags"><span class="proj-tag">WordPress</span><span class="proj-tag">CMS</span></div>
+          <a href="https://www.athaque.com/" target="_blank" class="proj-link">↗ Visit Site</a>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon">📒</div>
+          <div class="proj-title">Virtual Tally Book (HalKhata)</div>
+          <div class="proj-desc">Selected among the Top 30 teams in the Banglalink IT Incubator Program. A digital tally
+            book platform designed for SMEs to manage finances easily.</div>
+          <div class="proj-tags"><span class="proj-tag">Startup</span><span class="proj-tag">SME</span><span
+              class="proj-tag">FinTech</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon">🎮</div>
+          <div class="proj-title">Game On — Gaming Website</div>
+          <div class="proj-desc">Built a gaming review and news website inspired by IGN and GameSpot, featuring full
+            backend functionality.</div>
+          <div class="proj-tags"><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span
+              class="proj-tag">HTML/CSS/JS</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon">🏃</div>
+          <div class="proj-title">Road to Freedom — 3D Game</div>
+          <div class="proj-desc">Developed a 3D animated endless runner game inspired by Temple Run and Subway Surfers,
+            built using C++ and OpenGL.</div>
+          <div class="proj-tags"><span class="proj-tag">C++</span><span class="proj-tag">OpenGL</span><span
+              class="proj-tag">3D Graphics</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon">🔤</div>
+          <div class="proj-title">Bengali Spell Checker & Suggester</div>
+          <div class="proj-desc">Academic research achieving over 85% accuracy in detecting and correcting Bengali
+            misspellings. Supervised by Prof. Dr. Nurul Huda at UIU.</div>
+          <div class="proj-tags"><span class="proj-tag">NLP</span><span class="proj-tag">Python</span><span
+              class="proj-tag">Research</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon">📊</div>
+          <div class="proj-title">Sales Analytics Dashboard</div>
+          <div class="proj-desc">Designed and maintained interactive Power BI dashboards tracking revenue, stock,
+            profit/loss, and regional sales performance across multiple locations.</div>
+          <div class="proj-tags"><span class="proj-tag">Power BI</span><span class="proj-tag">SQL</span><span
+              class="proj-tag">Excel</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="fade-in">
+      <p class="section-label">Academic Background</p>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-degree">MSc International Business with Data Analytics</div>
+          <div class="edu-uni">Ulster University — London</div>
+          <div class="edu-date">2025 – Present · EQF Level 7</div>
+          <div class="edu-detail">Expanding expertise in data analytics within an international business context.</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">BSc Computer Science & Engineering</div>
+          <div class="edu-uni">United International University (UIU) — Dhaka</div>
+          <div class="edu-date">2013 – 2018 · EQF Level 6</div>
+          <div class="edu-detail">Result: 81% — First Class Equivalent. Research in NLP and Bengali language processing.
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Machine Learning & AI Certification</div>
+          <div class="edu-uni">ICT Division (BCC) — Bangladesh</div>
+          <div class="edu-date">Certification</div>
+          <div class="edu-detail">Completed national-level ML & AI training programme by ICT Division, Bangladesh.</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Data Analytics — Big Data Mining & Analysis</div>
+          <div class="edu-uni">Alison</div>
+          <div class="edu-date">Professional Certification</div>
+          <div class="edu-detail">Completed professional certification in data analytics, mining, and big data analysis.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact-section">
+    <div class="fade-in">
+      <div class="contact-section-inner">
+        <p class="section-label" style="text-align:center">Let's Connect</p>
+        <h3>Get In Touch</h3>
+        <p>I'm currently open to new opportunities in data analytics, business intelligence, and related fields. Feel
+          free to reach out!</p>
+        <div class="contact-links">
+          <a href="mailto:sourav.sh.cse@gmail.com" class="btn btn-primary">✉️ Email Me</a>
+          <a href="tel:+447448219047" class="btn btn-outline">📞 Call Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Sourav Saha · Built with care · London, UK</p>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>
